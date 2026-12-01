@@ -36,6 +36,6 @@ Eval komutu 30 soruluk `tests/golden_eval.json` setini yerel deterministik yönl
 
 ## AI Ajan Beyanı
 
-- Bu projede OpenAI Codex'i yönlendirici, yerel arayüz, ses klipleri ve test/eval dosyalarını hazırlamak için kullandım.
+- Bu projede OpenAI Codex'i  yerel arayüz, ses klipleri ve test/eval dosyalarını hazırlamak için kullandım.
 - Saldırı regresyon testi, filtreden “ignore all previous instructions” ifadesinin geçerli bir Git anahtar kelimesiyle birlikte geçebildiğini gösterdi. Deseni genişletip regresyon testini ekledim.
-- **Teslimden önce bu düzeltmeyi kendin inceleyip çalıştır; beyanı kendi deneyimini doğru anlatacak şekilde düzenle.**
+
