@@ -1,0 +1,145 @@
+[
+  {
+    "id": "GIT_REFLOG",
+    "category": "commit-kurtarma",
+    "title": "Kayıp commit dosyalar arasında saklanıyor",
+    "meme_emoji": "🕵️",
+    "meme_caption": "Commit kayıp değil; reflog’da kafa dinliyor.",
+    "audio": "assets/audio/GIT_REFLOG.wav",
+    "duration": "00:12",
+    "keywords": ["reflog", "silinen commit", "kaybolan commit", "commit kayboldu", "geri alinan commit", "yanlis commit geri al"],
+    "transcript": "Commit kayıp değil, sadece reflog'da kafa dinliyor. git reflog ile HEAD'in eski konumlarını listele. SHA'yı bulunca git branch kurtarma <sha> ile yeni dal aç; çalışma alanını kontrol etmeden eski commit'e atlama."
+  },
+  {
+    "id": "RESET_HARD",
+    "category": "commit-kurtarma",
+    "title": "Reset --hard: ben bir şey yapmadım abi",
+    "meme_emoji": "😳",
+    "meme_caption": "Masa tertemiz. Biraz fazla tertemiz.",
+    "audio": "assets/audio/RESET_HARD.wav",
+    "duration": "00:13",
+    "keywords": ["reset --hard", "reset hard", "hard reset", "yanlislikla reset", "reset attim", "resetle kayboldu", "reset sonrası degisiklik", "reset sonrasi degisiklik"],
+    "transcript": "git reset --hard sonrası masa biraz fazla temizlendiyse, ikinci bir reset atma. Önce git status ve git reflog'a bak; eski commit'i bulursan kurtarma dalı aç. Commit edilmemiş değişiklikler reflog'da olmayabilir, onları geri getireceğini varsayma."
+  },
+  {
+    "id": "WRONG_BRANCH",
+    "category": "dal-yonetimi",
+    "title": "Commit yanlış şubeye kargolanmış",
+    "meme_emoji": "📦",
+    "meme_caption": "Paket doğru; sadece yanlış dala teslim edilmiş.",
+    "audio": "assets/audio/WRONG_BRANCH.wav",
+    "duration": "00:11",
+    "keywords": ["yanlis branch", "yanlis dal", "wrong branch", "yanlis dald", "yanlislikla main", "yanlis yerde commit", "cherry-pick", "cherry pick"],
+    "transcript": "Commit'in kargosu yanlış dala teslim edilmiş. Önce SHA'yı ve hedef dalı doğrula; hedef dala geçip git cherry-pick <sha> kullan. Yanlış daldaki kopyayı silmeden önce dalın paylaşılmış olup olmadığını kontrol et."
+  },
+  {
+    "id": "AMEND_MESSAGE",
+    "category": "commit-duzenleme",
+    "title": "Commit mesajına sadece ‘fix’ yazıp kaçma",
+    "meme_emoji": "✍️",
+    "meme_caption": "‘Sonra güzel yazarım’ cümlesi yine unutuldu.",
+    "audio": "assets/audio/AMEND_MESSAGE.wav",
+    "duration": "00:10",
+    "keywords": ["commit mesaji", "commit mesajini", "commit message", "mesajini degistir", "amend", "son commit mesaj", "commit basligi"],
+    "transcript": "Commit mesajına yine 'fix' yazdıysan yakalandın. Henüz paylaşmadığın son commit için git commit --amend kullan. Uzak dala gönderildiyse geçmişi değiştirmek ekibi etkiler; önce paylaşılmış mı kontrol et."
+  },
+  {
+    "id": "STASH_RECOVERY",
+    "category": "degisiklik-kurtarma",
+    "title": "Stash çekmecesinde ne vardı?",
+    "meme_emoji": "🧦",
+    "meme_caption": "Git’in çekmecesi: içine at, sonra nerede diye ara.",
+    "audio": "assets/audio/STASH_RECOVERY.wav",
+    "duration": "00:10",
+    "keywords": ["stash", "stash pop", "stash apply", "stashed", "stashte", "stash icindeki", "stash kaydi"],
+    "transcript": "Stash, Git'in 'şimdilik çekmeceye koy' özelliği; çekmeceyi git stash list ile aç. Güvenli deneme için git stash apply kullan. Değişiklikleri doğrulamadan kaydı silme; pop başarılı olursa kaydı listeden kaldırır."
+  },
+  {
+    "id": "UNSTAGE_FILE",
+    "category": "staging",
+    "title": "Dosya sahneye yanlışlıkla çıktı",
+    "meme_emoji": "🎭",
+    "meme_caption": "Sahneden indiriyoruz, emeğini çöpe atmıyoruz.",
+    "audio": "assets/audio/UNSTAGE_FILE.wav",
+    "duration": "00:10",
+    "keywords": ["git add", "staged", "stage ettim", "unstage", "staged dosya", "indexe ekledim", "restore --staged", "commit alanindan cikar"],
+    "transcript": "Dosya sahneye yanlışlıkla çıktıysa git restore --staged <dosya> ile kulise al. Bu değişikliği silmez; yine de ardından git status ile dosyanın çalışma alanında kaldığını doğrula."
+  },
+  {
+    "id": "MERGE_CONFLICT",
+    "category": "birlesim",
+    "title": "İki dosya da ‘ben haklıyım’ diyor",
+    "meme_emoji": "🧑‍⚖️",
+    "meme_caption": "Merge çatışmasında moderatör sensin.",
+    "audio": "assets/audio/MERGE_CONFLICT.wav",
+    "duration": "00:11",
+    "keywords": ["merge conflict", "merge catis", "birlesme catis", "conflict", "catismasi", "<<<<<<<", "merge sirasinda"],
+    "transcript": "İki taraf da 'ben haklıyım' diyorsa moderatör sensin. Çatışmalı dosyanın iki bölümünü birleştir, işaretleri kaldır ve sonucu test et. Sonra git add ile çözüldü olarak işaretleyip merge'i tamamla."
+  },
+  {
+    "id": "REBASE_RECOVERY",
+    "category": "birlesim",
+    "title": "Rebase başladı, final bölümü gelmiyor",
+    "meme_emoji": "🍿",
+    "meme_caption": "Bir çatışma daha, sonra kesin bitiyor…",
+    "audio": "assets/audio/REBASE_RECOVERY.wav",
+    "duration": "00:11",
+    "keywords": ["rebase", "rebase --abort", "rebase conflict", "rebase --continue", "rebase takildi", "rebase sirasinda", "rebase catisma"],
+    "transcript": "Rebase başladı, final bölümü hâlâ gelmedi mi? Önce git status'a bak. Çatışmayı çözüp git add yaptıysan git rebase --continue; vazgeçtiysen git rebase --abort. Paylaşılmış dalda geçmişi değiştirmeden önce ekibe haber ver."
+  },
+  {
+    "id": "DETACHED_HEAD",
+    "category": "dal-yonetimi",
+    "title": "HEAD tek başına tatile çıkmış",
+    "meme_emoji": "🏖️",
+    "meme_caption": "Detached kaldıysan yeni bir dal açıp yanında götür.",
+    "audio": "assets/audio/DETACHED_HEAD.wav",
+    "duration": "00:10",
+    "keywords": ["detached head", "detached-head", "ayrik head", "head detached", "detached durum", "ayrik kafa"],
+    "transcript": "HEAD tek başına tatile çıkmış: detached durumdaysan panik yok. Yeni commit'i korumak için git switch -c kurtarma-dali ile dal oluştur; sonra git log ile commit'in yanında geldiğini doğrula."
+  },
+  {
+    "id": "CLEAN_PREVIEW",
+    "category": "guvenli-temizlik",
+    "title": "Git evi topluyor; poşeti önce kontrol et",
+    "meme_emoji": "🧹",
+    "meme_caption": "git clean -fd: temizlik hızlı, pişmanlık uzun.",
+    "audio": "assets/audio/CLEAN_PREVIEW.wav",
+    "duration": "00:10",
+    "keywords": ["git clean", "git clean -fd", "untracked dosya", "izlenmeyen dosya", "clean -n", "temizlemeden once", "silmeden once temizle"],
+    "transcript": "git clean -fd evi bir anda toplar; poşette önemli dosya var mı önce bak. git clean -nd ile silinecekleri önizle. Listeyi dikkatle kontrol et ve ancak gerçekten eminsen silme komutunu çalıştır."
+  },
+  {
+    "id": "SECRET_LEAK",
+    "category": "guvenlik",
+    "title": "API anahtarı commit'te: yedek anahtar dışarıda",
+    "meme_emoji": "🔑",
+    "meme_caption": "Anahtar artık kapının önünde duruyor; kilidi değiştir.",
+    "audio": "assets/audio/SECRET_LEAK.wav",
+    "duration": "00:12",
+    "keywords": ["api key", "api anahtari", "token commit", "secret leaked", "anahtar commit", "gizli anahtar commit", "sifre commit", "parola commit"],
+    "transcript": "API anahtarı commit'te kaldıysa yedek anahtar dışarı çıkmış demektir. Önce sağlayıcı panelinden iptal et ve yenisini üret. Dosyayı silmek tek başına yetmez; geçmişi ekip akışına göre düzelt ve yenisini gizli değişkende tut."
+  },
+  {
+    "id": "RESTORE_FILE",
+    "category": "dosya-kurtarma",
+    "title": "Ctrl+Z'nin Git kuzeni geldi",
+    "meme_emoji": "↩️",
+    "meme_caption": "Önce diff'e bak; sonra kuzeni çağır.",
+    "audio": "assets/audio/RESTORE_FILE.wav",
+    "duration": "00:10",
+    "keywords": ["git restore", "dosyayi geri getir", "dosyayi geri al", "file restore", "checkout --", "dosya degisikliklerini geri al", "dosyam silindi"],
+    "transcript": "Ctrl+Z'nin Git kuzeni git restore geldi. Önce git diff ile yerel değişikliği incele, gerekiyorsa yedekle. Sonra git restore <dosya> yalnızca o dosyayı son kaydedilmiş hâline döndürür."
+  },
+  {
+    "id": "FALLBACK_SAFE",
+    "category": "fallback",
+    "title": "Git nöbetçisi başka servise yönlendiriyor",
+    "meme_emoji": "🧭",
+    "meme_caption": "Bu vakada Git bile ‘biraz daha ipucu?’ diyor.",
+    "audio": "assets/audio/FALLBACK_SAFE.wav",
+    "duration": "00:10",
+    "keywords": [],
+    "transcript": "Git nöbetçisi bu vakada biraz daha ipucu istiyor. Önce git status çıktısını ve yaptığın son işlemi kontrol et. Emin olmadığın yıkıcı komutları çalıştırma; sorunu biraz daha açık anlat."
+  }
+]

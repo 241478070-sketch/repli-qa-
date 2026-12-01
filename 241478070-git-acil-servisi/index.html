@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10131b">
+  <title>Git Acil Servisi — Repli-QA</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #10131b;
+      --panel: #191e29;
+      --panel-soft: #202735;
+      --line: #303847;
+      --text: #f2f4f7;
+      --muted: #a5afbd;
+      --lime: #c6f36a;
+      --coral: #ff846d;
+      --blue: #8fb9ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(ellipse at 70% -5%, #28303d 0, var(--bg) 42rem);
+      color: var(--text);
+      font: 16px/1.5 Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    .shell { max-width: 1120px; padding: 28px 22px 54px; margin: 0 auto; }
+    header { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 38px; }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 760; letter-spacing: -.03em; }
+    .brand-mark { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 14px; color: #141820; background: var(--lime); font-size: 23px; }
+    .brand small { display: block; color: var(--muted); font-size: 12px; font-weight: 550; letter-spacing: .02em; }
+    .offline-tag { border: 1px solid var(--line); color: var(--muted); border-radius: 999px; padding: 7px 12px; font-size: 12px; white-space: nowrap; }
+    .offline-tag::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--lime); margin-right: 8px; }
+    .offline-tag.model::before { background: var(--blue); }
+    .intro { max-width: 750px; margin-bottom: 24px; }
+    .eyebrow { margin: 0 0 10px; color: var(--lime); font-size: 12px; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
+    h1 { margin: 0; font-size: clamp(34px, 6vw, 58px); line-height: 1.03; letter-spacing: -.055em; }
+    .intro p:last-child { margin: 14px 0 0; color: var(--muted); font-size: 17px; }
+    .layout { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(270px, .8fr); gap: 18px; align-items: start; }
+    .card { border: 1px solid var(--line); border-radius: 22px; background: color-mix(in srgb, var(--panel) 93%, transparent); box-shadow: 0 18px 55px #0002; }
+    .ask-card { padding: clamp(20px, 4vw, 30px); }
+    .card-title { display: flex; align-items: center; gap: 10px; margin: 0 0 18px; font-size: 17px; }
+    .step { display: grid; place-items: center; width: 26px; height: 26px; border: 1px solid #536045; border-radius: 8px; color: var(--lime); font-size: 12px; }
+    .question-row { display: flex; gap: 10px; }
+    .question-row input { width: 100%; min-width: 0; border: 1px solid #414b5c; border-radius: 13px; outline: 0; padding: 14px 15px; color: var(--text); background: #11151e; }
+    .question-row input:focus { border-color: var(--lime); box-shadow: 0 0 0 3px #c6f36a20; }
+    .question-row button { flex: 0 0 auto; border: 0; border-radius: 13px; padding: 0 19px; color: #151a20; background: var(--lime); font-weight: 760; transition: transform .15s, opacity .15s; }
+    .question-row button:hover { transform: translateY(-1px); }
+    .question-row button:disabled { cursor: wait; opacity: .65; }
+    .hint { margin: 9px 0 16px; color: var(--muted); font-size: 12px; }
+    .suggestions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .suggestion { border: 1px solid var(--line); border-radius: 999px; padding: 7px 11px; color: #d2d8e1; background: #171c26; font-size: 12px; }
+    .suggestion:hover { border-color: #748258; color: var(--lime); }
+    .status { min-height: 25px; margin: 22px 0 0; color: var(--muted); font-size: 13px; }
+    .status.busy { color: var(--lime); }
+    .status.busy::before { content: ""; display: inline-block; width: 7px; height: 7px; margin: 0 8px 1px 1px; border-radius: 50%; background: var(--lime); animation: pulse .85s infinite alternate; }
+    @keyframes pulse { to { opacity: .25; transform: scale(.72); } }
+    .result { display: none; margin-top: 3px; padding-top: 20px; border-top: 1px solid var(--line); }
+    .result.visible { display: block; }
+    .result-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+    .result h2 { margin: 0; font-size: 22px; letter-spacing: -.03em; }
+    .pill { display: inline-flex; align-items: center; min-height: 25px; border: 1px solid #496037; border-radius: 999px; padding: 3px 9px; color: var(--lime); font-size: 11px; white-space: nowrap; }
+    .pill.fallback { border-color: #695640; color: #ffd090; }
+    .metrics { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0 16px; }
+    .metric { border: 1px solid var(--line); border-radius: 10px; padding: 6px 9px; color: #d8dee7; background: #151a23; font-size: 12px; }
+    .meme-card { position: relative; display: flex; align-items: center; gap: 14px; overflow: hidden; min-height: 84px; margin: 0 0 16px; border: 1px solid #536044; border-radius: 16px; padding: 13px 16px; background: linear-gradient(120deg, #27322b 0%, #2a2b35 58%, #39302b 100%); }
+    .meme-card::after { content: "GÜNLÜK GİT DRAMI"; position: absolute; right: 12px; top: 9px; color: #d0f08f88; font-size: 9px; font-weight: 800; letter-spacing: .12em; }
+    .meme-emoji { flex: 0 0 auto; font-size: 36px; filter: drop-shadow(0 3px 7px #0005); }
+    .meme-caption { max-width: 78%; color: #f5f5ed; font-size: clamp(15px, 2vw, 18px); font-weight: 760; line-height: 1.25; letter-spacing: -.025em; }
+    .transcript { border-left: 2px solid var(--lime); margin: 0; padding: 1px 0 1px 13px; color: #dce2e9; }
+    .why { margin: 15px 0 0; color: var(--muted); font-size: 13px; }
+    .why strong { color: #e5e9ef; }
+    details { margin-top: 15px; color: var(--muted); font-size: 12px; }
+    summary { cursor: pointer; color: var(--blue); }
+    pre { overflow: auto; margin-bottom: 0; border: 1px solid var(--line); border-radius: 10px; padding: 12px; color: #d5e4ff; background: #11151e; }
+    .side-card { padding: 21px; }
+    .side-heading { display: flex; justify-content: space-between; align-items: center; margin: 0 0 5px; font-size: 17px; }
+    .count { color: var(--muted); font-size: 12px; }
+    .side-note { margin: 0 0 14px; color: var(--muted); font-size: 12px; }
+    .clip-list { display: grid; gap: 8px; max-height: 510px; overflow: auto; padding-right: 3px; }
+    .clip-item { display: grid; grid-template-columns: 32px 1fr; align-items: center; gap: 10px; width: 100%; border: 1px solid transparent; border-radius: 12px; padding: 9px; text-align: left; color: var(--text); background: #141923; }
+    .clip-item:hover, .clip-item.active { border-color: #4a5840; background: #1d2527; }
+    .play-icon { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 10px; color: var(--lime); background: #2a3326; font-size: 12px; }
+    .clip-item strong { display: block; font-size: 12px; font-weight: 650; }
+    .clip-item small { display: block; margin-top: 2px; color: var(--muted); font-size: 10px; }
+    footer { margin-top: 22px; color: #858f9e; font-size: 11px; }
+    @media (max-width: 760px) {
+      .shell { padding: 18px 14px 38px; }
+      header { margin-bottom: 30px; }
+      .layout { grid-template-columns: 1fr; }
+      .clip-list { max-height: 250px; }
+      .question-row { flex-direction: column; }
+      .question-row button { min-height: 48px; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div class="brand"><span class="brand-mark" aria-hidden="true">↶</span><span>Git Acil Servisi<small>Replik · Q&A · QA</small></span></div>
+      <span class="offline-tag" id="modeTag">Çevrimdışı hazır</span>
+    </header>
+
+    <section class="intro" aria-labelledby="pageTitle">
+          <p class="eyebrow">Panik yok. Önce reflog.</p>
+      <h1 id="pageTitle">Git’te bir şey mi ters gitti?</h1>
+      <p>Durumu anlat. Sana en uygun kısa kurtarma klibini bulalım; riskli komutları çalıştırmadan önce güvenli adımları gösterelim.</p>
+    </section>
+
+    <div class="layout">
+      <section class="card ask-card" aria-labelledby="askTitle">
+        <h2 class="card-title" id="askTitle"><span class="step">01</span> Ne oldu?</h2>
+        <form id="questionForm">
+          <div class="question-row">
+            <input id="question" name="question" autocomplete="off" maxlength="500" placeholder="Örn. Yanlışlıkla git reset --hard yaptım" aria-label="Git sorununu anlat">
+            <button id="submitButton" type="submit">Klip bul <span aria-hidden="true">↗</span></button>
+          </div>
+          <p class="hint">Özel anahtar veya parola yazma. Model anahtarı eklersen belirsiz Git sorusu OpenRouter’a gönderilir.</p>
+        </form>
+        <div class="suggestions" aria-label="Örnek sorular">
+          <button class="suggestion" type="button" data-query="Yanlışlıkla git reset --hard yaptım">Yanlış reset</button>
+          <button class="suggestion" type="button" data-query="Commit'i yanlış branch'e attım">Yanlış dal</button>
+          <button class="suggestion" type="button" data-query="Stash içindeki değişikliği bulamıyorum">Stash kayıp</button>
+          <button class="suggestion" type="button" data-query="API anahtarını yanlışlıkla commit ettim">Anahtar sızıntısı</button>
+        </div>
+        <p class="status" id="status" role="status" aria-live="polite">Bir örnek seç veya sorunu yaz.</p>
+        <article class="result" id="result" aria-live="polite">
+          <div class="result-top">
+            <div><p class="eyebrow" id="resultCategory">Seçilen klip</p><h2 id="resultTitle"></h2></div>
+            <span class="pill" id="resultBadge">Eşleşme</span>
+          </div>
+          <div class="metrics">
+            <span class="metric" id="confidenceMetric"></span>
+            <span class="metric" id="latencyMetric"></span>
+            <span class="metric" id="clipIdMetric"></span>
+          </div>
+          <div class="meme-card" aria-label="Özgün Türkçe meme kartı">
+            <span class="meme-emoji" id="memeEmoji" aria-hidden="true">🫠</span>
+            <span class="meme-caption" id="memeCaption"></span>
+          </div>
+          <p class="transcript" id="transcript"></p>
+          <p class="why"><strong>Neden seçildi?</strong> <span id="reason"></span></p>
+          <details><summary>Karar JSON’unu gör</summary><pre id="jsonOutput"></pre></details>
+        </article>
+      </section>
+
+      <aside class="card side-card" aria-labelledby="clipsTitle">
+        <h2 class="side-heading" id="clipsTitle">Klip arşivi <span class="count" id="clipCount">yükleniyor…</span></h2>
+        <p class="side-note">Özgün Türkçe meme kartı + kurtarma ipucu. Bekleme sesi yanıt gelince durur.</p>
+        <div class="clip-list" id="clipList"></div>
+      </aside>
+    </div>
+    <footer>YZM301 · Yerel ön-katman + doğrulanan model önerisi + güvenli fallback</footer>
+  </main>
+  <script>
+    const form = document.querySelector('#questionForm');
+    const input = document.querySelector('#question');
+    const submitButton = document.querySelector('#submitButton');
+    const statusLine = document.querySelector('#status');
+    const resultPanel = document.querySelector('#result');
+    const clipList = document.querySelector('#clipList');
+    const clipMap = new Map();
+    let activeAudio = null;
+    let waitingAudio = null;
+
+    function stopAudio() {
+      if (waitingAudio) { waitingAudio.pause(); waitingAudio.currentTime = 0; waitingAudio = null; }
+      if (activeAudio) { activeAudio.pause(); activeAudio.currentTime = 0; activeAudio = null; }
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    }
+
+    function speak(text) {
+      if (!('speechSynthesis' in window)) return false;
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'tr-TR';
+      utterance.rate = 0.96;
+      const turkishVoice = window.speechSynthesis.getVoices().find((voice) => voice.lang.toLowerCase().startsWith('tr'));
+      if (turkishVoice) utterance.voice = turkishVoice;
+      window.speechSynthesis.speak(utterance);
+      return true;
+    }
+
+    function setBusy(busy, message) {
+      submitButton.disabled = busy;
+      statusLine.classList.toggle('busy', busy);
+      statusLine.textContent = message;
+    }
+
+    function showResult(result) {
+      const clip = clipMap.get(result.clip_id);
+      if (!clip) throw new Error('Katalog dışı klip kimliği reddedildi.');
+      document.querySelector('#resultCategory').textContent = clip.category;
+      document.querySelector('#resultTitle').textContent = clip.title;
+      document.querySelector('#resultBadge').textContent = result.fallback ? 'Güvenli fallback' : 'Eşleşme bulundu';
+      document.querySelector('#resultBadge').classList.toggle('fallback', result.fallback);
+      document.querySelector('#confidenceMetric').textContent = `Güven ${(result.confidence * 100).toFixed(0)}%`;
+      document.querySelector('#latencyMetric').textContent = `${result.latency_ms.toFixed(1)} ms`;
+      document.querySelector('#clipIdMetric').textContent = result.clip_id;
+      document.querySelector('#memeEmoji').textContent = clip.meme_emoji || '🫠';
+      document.querySelector('#memeCaption').textContent = clip.meme_caption || clip.title;
+      document.querySelector('#transcript').textContent = clip.transcript;
+      document.querySelector('#reason').textContent = result.reason;
+      document.querySelector('#jsonOutput').textContent = JSON.stringify(result, null, 2);
+      resultPanel.classList.add('visible');
+      document.querySelectorAll('.clip-item').forEach((item) => item.classList.toggle('active', item.dataset.id === clip.id));
+      activeAudio = new Audio(`/${clip.audio}`);
+      activeAudio.onended = () => speak(clip.transcript);
+      activeAudio.play().then(() => setBusy(false, 'Yanıt klibi oynatılıyor; ardından transkript seslendirilecek.')).catch(() => {
+        speak(clip.transcript);
+        setBusy(false, 'Klip seçildi; transkript gösteriliyor.');
+      });
+    }
+
+    async function routeQuestion(question) {
+      const query = question.trim();
+      if (!query) { input.focus(); setBusy(false, 'Önce kısa bir Git sorunu yaz.'); return; }
+      stopAudio();
+      const requestStartedAt = performance.now();
+      resultPanel.classList.remove('visible');
+      setBusy(true, 'Arşiv taranıyor… güvenli klip aranıyor.');
+      waitingAudio = new Audio('/assets/audio/waiting-loop.wav');
+      waitingAudio.loop = true;
+      waitingAudio.play().catch(() => {});
+      speak('Panik yok, reflog nöbetçisi yolda.');
+      try {
+        const response = await fetch('/api/route', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ question: query }),
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || 'İstek tamamlanamadı.');
+        if (!clipMap.has(result.clip_id)) throw new Error('Katalog dışı klip kimliği reddedildi.');
+        const remainingWait = 650 - (performance.now() - requestStartedAt);
+        if (remainingWait > 0) await new Promise((resolve) => setTimeout(resolve, remainingWait));
+        if (waitingAudio) { waitingAudio.pause(); waitingAudio.currentTime = 0; waitingAudio = null; }
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        showResult(result);
+      } catch (error) {
+        stopAudio();
+        setBusy(false, error.message || 'Bağlantı kurulamadı. Sunucunun çalıştığını kontrol et.');
+      }
+    }
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      routeQuestion(input.value);
+    });
+    document.querySelectorAll('.suggestion').forEach((button) => {
+      button.addEventListener('click', () => { input.value = button.dataset.query; routeQuestion(input.value); });
+    });
+
+    fetch('/api/clips').then((response) => response.json()).then((clips) => {
+      document.querySelector('#clipCount').textContent = `${clips.length} kısa klip`;
+      clips.forEach((clip) => {
+        clipMap.set(clip.id, clip);
+        const button = document.createElement('button');
+        button.className = 'clip-item';
+        button.type = 'button';
+        button.dataset.id = clip.id;
+        button.innerHTML = `<span class="play-icon" aria-hidden="true">▶</span><span><strong></strong><small></small></span>`;
+        button.querySelector('strong').textContent = clip.title;
+        button.querySelector('small').textContent = `${clip.category} · ${clip.duration}`;
+        button.addEventListener('click', () => {
+          stopAudio();
+          resultPanel.classList.remove('visible');
+          activeAudio = new Audio(`/${clip.audio}`);
+          activeAudio.onended = () => speak(clip.transcript);
+          activeAudio.play().then(() => setBusy(false, `Arşiv klibi oynatılıyor: ${clip.title}`)).catch(() => {
+            speak(clip.transcript);
+            setBusy(false, 'Klip seçildi; transkript gösteriliyor.');
+          });
+        });
+        clipList.append(button);
+      });
+    }).catch(() => {
+      document.querySelector('#clipCount').textContent = 'erişilemiyor';
+      setBusy(false, 'Sunucuya bağlanılamadı. README’deki başlatma adımını kontrol et.');
+    });
+
+    fetch('/api/status').then((response) => response.json()).then((status) => {
+      const tag = document.querySelector('#modeTag');
+      if (status.model_enabled) {
+        tag.textContent = 'Kurallar + model';
+        tag.classList.add('model');
+      }
+    }).catch(() => {});
+  </script>
+</body>
+</html>

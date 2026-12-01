@@ -1,0 +1,12 @@
+{
+  "name": "git-acil-servisi",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test",
+    "eval": "node tests/eval.js",
+    "generate-audio": "node scripts/generate_audio.js"
+  }
+}
