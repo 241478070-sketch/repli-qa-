@@ -1,6 +1,6 @@
 # Git Acil Servisi
 
-YZM301 için geliştirilen meme mizahlı, kısa sesli Git kurtarma rehberi. Bir Git sorununu yaz; sistem özgün Türkçe meme kartı ve kurtarma klibini seçsin, seçimin nedenini göstersin ve yanıt hazırlanırken bekleme sesini oynatsın. Görseller ve replikler bu proje için özgün yazıldı; teknik adımlar güvenli kalacak şekilde mizah metninden ayrı tutuldu.
+YZM301 için geliştirilen kısa sesli Git kurtarma rehberi. Bir Git sorununu yaz; sistem özgün Türkçe meme kartı ve kurtarma klibini seçsin, seçimin nedenini göstersin ve yanıt hazırlanırken bekleme sesini oynatsın. Görseller ve replikler bu proje için özgün yazıldı; teknik adımlar güvenli kalacak şekilde mizah metninden ayrı tutuldu.
 
 ## Kurulum ve çalıştırma
 
